@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="color-scheme" content="light">
+<title>Growth Audit — Melba</title>
+<meta name="description" content="The Melba paywall, rebuilt to open on the goal and the topics the couple just picked, with the Duo Pass priced for two and the 7 free days spelled out. A growth audit by Adapty.">
+<link rel="icon" href="img/fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Shell: melba.app and the App Store art — Outfit, ink #1B1640, their violet #4B3EED as the one accent, the blush #FEF2F2 of the onboarding.
+   Phone: Melba as it ships — #FEF2F2 screens, white cards, #4B3EED pill buttons, guided-episode covers. */
+:root{
+  color-scheme:only light;
+  --ink:#1B1640; --ink-soft:#35305A; --muted:rgba(27,22,64,.6); --faint:rgba(27,22,64,.2); --line:rgba(27,22,64,.09);
+  --soft:#FFF8F7; --cream:#FEF2F2; --cream2:#FBE4E4; --white:#FFFFFF;
+  --acc:#4B3EED; --acc-lift:#3A2ED6; --acc-soft:#E9E7FF; --peach:#F3B197;
+  --f:'Outfit',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--f);color:var(--ink-soft);background:var(--white);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img,video{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+
+/* ---- top bar ---- */
+.nav{position:sticky;top:0;z-index:50;padding:12px 12px 0}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 10px 0 22px;height:60px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 1px 0 var(--line),0 6px 24px rgba(40,30,120,.1)}
+@media(max-width:700px){.nav-in{padding:0 8px 0 16px;gap:8px}}
+.logo-mb{height:26px;width:auto;flex:none}
+@media(max-width:400px){.logo-mb{height:21px}}
+.nav-in .sep{width:1px;height:20px;background:var(--faint)}
+.nav-in .lbl{font-size:15px;color:var(--muted);white-space:nowrap}
+@media(max-width:760px){.nav-in .sep,.nav-in .lbl{display:none}}
+.tabs{margin-left:auto;display:flex;gap:2px;background:var(--cream);border-radius:999px;padding:3px}
+.tabs button{height:38px;padding:0 16px;border-radius:999px;font-size:15.5px;font-weight:600;color:var(--muted)}
+@media(max-width:400px){.tabs button{padding:0 11px;font-size:14.5px}}
+.tabs button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,60,.1)}
+.demo{height:44px;padding:0 20px;border-radius:999px;background:var(--acc);color:#fff;font-size:15.5px;font-weight:700;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+.demo:hover{background:var(--acc-lift)}
+@media(max-width:560px){.nav .demo{display:none}}
+.view{display:none}.view.on{display:block}
+
+/* ======================= OVERVIEW ======================= */
+/* hero: their App Store world — violet, the peach of the icon, the icon's wavy lines drifting */
+.hero-frame{margin:-72px 12px 0;border-radius:20px;overflow:hidden;position:relative;color:#fff;min-height:740px;display:flex;align-items:flex-end;background:#4B3EED}
+.hero-frame .circ{position:absolute;right:-7%;top:140px;width:min(620px,45vw);aspect-ratio:1;border-radius:50%;background:#F3B197;opacity:.95}
+.waves{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.waves .wv{position:absolute;left:0;width:200%;height:28px;animation:drift 22s linear infinite;opacity:.14}
+.waves .wv svg{width:50%;height:100%;float:left}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.waves .wv{animation:none}}
+.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;padding-top:190px;padding-bottom:56px}
+@media(max-width:900px){.hero-frame{min-height:0}.hero-frame .circ{right:-30%;top:auto;bottom:-10%;width:90vw}.hero-in{grid-template-columns:1fr;padding-top:160px;padding-bottom:36px}}
+.eyebrow{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.86);font-weight:700}
+.hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.03;font-weight:800;letter-spacing:-.025em;margin-top:16px;max-width:820px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#FFC9B2}
+.hero .lead{font-size:clamp(17.5px,1.7vw,20px);line-height:1.5;margin-top:20px;max-width:680px;color:rgba(255,255,255,.94)}
+.cta-row{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn-w{height:52px;padding:0 26px;border-radius:999px;background:#fff;color:#4B3EED;font-size:17.5px;font-weight:700;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(20,10,90,.25)}
+.btn-w:hover{background:#F1F0FF}
+.btn-o{height:52px;padding:0 22px;border-radius:999px;border:2px solid rgba(255,255,255,.9);color:#fff;font-size:17px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn-o:hover{background:rgba(255,255,255,.14)}
+.byline{margin-top:16px;font-size:14.5px;color:rgba(255,255,255,.8)}
+.fan{position:relative;height:440px}
+.fan img{position:absolute;width:196px;aspect-ratio:640/1320;object-fit:cover;object-position:top;border-radius:22px;border:5px solid #fff;box-shadow:0 24px 60px rgba(20,10,90,.38);background:#fff}
+.fan .j{width:84px;height:84px;border-radius:20px;border:0;aspect-ratio:auto;left:41%;bottom:-8px;z-index:4;box-shadow:0 12px 30px rgba(20,10,90,.4)}
+@media(max-width:900px){.fan{height:300px}.fan img{width:132px;border-width:3px;border-radius:15px}.fan .j{width:62px;height:62px;border-radius:15px}}
+
+.stats{margin:12px 12px 0;border-radius:20px;background:var(--cream)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 18px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.stat b i{font-style:normal;color:#F2A93B}
+.stat span{display:block;font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+@media(max-width:800px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat b{font-size:31px}}
+
+.sec{padding:96px 0}
+@media(max-width:700px){.sec{padding:64px 0}}
+.sec-h{font-size:clamp(31px,4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:940px;color:var(--ink)}
+.sec-h b{font-weight:800;color:var(--muted)}
+.sec-p{font-size:18.5px;line-height:1.6;color:var(--muted);margin-top:18px;max-width:780px}
+.kick{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800;margin-bottom:14px}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.flowp{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.flowp div{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--ink-soft);line-height:1.45}
+.flowp i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:800;margin-top:1px}
+.flowp b{font-weight:700;color:var(--ink)}
+.flowp .k2{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:8px}
+.note{background:var(--cream);border-radius:16px;padding:22px 24px}
+.note h4{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.note h4 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12.5px}
+.note p{font-size:15.5px;color:var(--muted);line-height:1.55}
+.note+.note{margin-top:10px}
+
+/* your ads */
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+@media(max-width:860px){.entries{grid-template-columns:1fr}}
+.en{background:var(--cream);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:left;cursor:pointer;transition:background .15s}
+.en:hover{background:var(--cream2)}
+.en .pv{height:340px;border-radius:14px;overflow:hidden;position:relative;background:#1B1640}
+.en .pv video,.en .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.en .pv .lk{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(18,24,40,.18)}
+.en .pv .lk i{width:8px;height:8px;border-radius:50%;background:#4B3EED;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.en .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.en .strip img{width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:6px}
+.en h4{font-size:19.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.en .tr{font-size:14px;color:var(--muted);margin-top:-6px}
+.en .meta{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.en dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;line-height:1.4}
+.en dt{color:var(--muted);font-weight:600;white-space:nowrap}
+.en dd{color:var(--ink-soft)}
+.en u{font-size:15px;font-weight:700;color:var(--acc);text-underline-offset:3px;text-decoration-color:rgba(75,62,237,.35)}
+.asa{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px;color:var(--muted)}
+.asa span{background:var(--cream);border-radius:999px;padding:5px 12px;font-weight:600;color:var(--ink-soft)}
+
+/* the five ideas */
+.list{margin-top:40px;display:flex;flex-direction:column;max-width:980px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 6px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .2s}
+.it:hover{background:var(--soft)}
+@media(max-width:600px){.it{grid-template-columns:40px 1fr;gap:10px}}
+.it .em{font-size:23px;font-weight:800;color:var(--acc);letter-spacing:-.02em;padding-top:2px}
+.it h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.28;color:var(--ink)}
+.it p{font-size:16px;color:var(--muted);margin-top:6px;line-height:1.55;max-width:780px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}
+.out{display:inline-flex;align-items:baseline;gap:8px;background:var(--acc-soft);color:#3226C9;padding:5px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.out small{font-weight:500;font-size:13px}
+.see{font-size:15px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+
+/* the outcome */
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+@media(max-width:860px){.outc{grid-template-columns:1fr}}
+.osh{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:540px;background:#20175E}
+.osh>.ph{position:absolute;left:0;right:0;top:0;width:100%;height:70%;object-fit:cover;object-position:center 30%}
+.osh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(32,23,94,.99) 40%,rgba(32,23,94,0) 78%)}
+.osh>*:not(.ph){position:relative;z-index:2}
+.osh .k{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.osh h3{font-size:31px;font-weight:800;letter-spacing:-.02em;margin-top:8px;line-height:1.12;max-width:460px}
+.osh .nums{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.osh .nums div{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 20px;min-width:130px}
+.osh .nums b{display:block;font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#FFC9B2}
+.osh .nums span{font-size:14px;color:rgba(255,255,255,.85)}
+.osh .cap{font-size:15px;color:rgba(255,255,255,.82);margin-top:18px;line-height:1.5;max-width:470px}
+.dos{display:flex;flex-direction:column;gap:12px}
+.do{background:var(--cream);border-radius:20px;padding:24px 26px;flex:1}
+.do .k{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:800;margin-bottom:6px}
+.do h4{font-size:21px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.do p{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.endcta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.btn-k{height:54px;padding:0 28px;border-radius:999px;background:var(--acc);color:#fff;font-size:17.5px;font-weight:700;display:inline-flex;align-items:center}
+.btn-k:hover{background:var(--acc-lift)}
+.btn-l{height:54px;padding:0 24px;border-radius:999px;background:var(--cream);color:var(--ink);font-size:17.5px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+.foot{font-size:13.5px;color:var(--muted);line-height:1.6;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:36px}
+
+/* ======================= PROTOTYPE VIEW ======================= */
+.pwv{padding-top:48px;padding-bottom:70px}
+.pwv>h1{font-size:clamp(33px,4.5vw,56px);font-weight:800;line-height:1.04;letter-spacing:-.025em;color:var(--ink)}
+.pwv>h1 b{font-weight:800;color:var(--muted)}
+.pwv .sub{font-size:18.5px;color:var(--muted);margin-top:14px;max-width:880px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.seg{display:inline-flex;background:var(--cream);border-radius:999px;padding:3px}
+.seg button{height:36px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,60,.12)}
+.wt{height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.wt.on{background:var(--acc)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps button{height:44px;padding:0 18px;border-radius:999px;background:var(--cream);font-size:15.5px;font-weight:600;color:var(--ink-soft);transition:all .15s}
+.steps button:hover{background:var(--cream2)}
+.steps button.on{background:var(--ink);color:#fff}
+.steps button.td{background:#fff;box-shadow:inset 0 0 0 1.5px var(--faint);color:var(--muted)}
+.steps button.td.on{background:var(--muted);color:#fff;box-shadow:none}
+.stcap{margin-top:14px;font-size:16px;color:var(--muted);min-height:24px;max-width:920px}
+.stcap b{font-weight:700;color:var(--ink)}
+.dcap{margin-top:14px;height:0;overflow:hidden;transition:height .25s}
+.dcap.on{height:58px}
+.dcap-in{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:16px;padding:0 18px;height:58px;font-size:15.5px}
+.dcap-in .pr{flex:none;width:120px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.dcap-in .pr i{display:block;height:100%;width:0;background:#F3B197;transition:width .4s}
+.dcap-in span{flex:1}
+@media(max-width:600px){.dcap.on{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0;height:auto}.dcap-in{height:auto;min-height:58px;padding:10px 14px;font-size:14px}.dcap-in .pr{width:60px}}
+.trio{display:flex;gap:28px;justify-content:center;margin-top:26px;--sc:.8}
+@media(max-width:899px){.trio{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px;margin-left:-16px;margin-right:-16px;gap:16px;scrollbar-width:none}.trio::-webkit-scrollbar{display:none}}
+.tcol{flex:none;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center}
+.apill{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:999px;background:var(--cream);font-size:14px;font-weight:600;color:var(--ink-soft);margin-bottom:14px;max-width:calc(390px * var(--sc) + 20px);white-space:nowrap;overflow:hidden}
+.apill .mt{height:24px;padding:0 10px;border-radius:99px;background:var(--ring);color:#fff;font-size:12px;display:inline-flex;align-items:center;flex:none;font-weight:700}
+.apill .tx{overflow:hidden;text-overflow:ellipsis}
+.pbox{width:calc(390px * var(--sc));height:calc(844px * var(--sc));position:relative}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--sc));transform-origin:0 0;border-radius:58px;background:#0c0c0c;padding:12px;box-shadow:0 30px 60px rgba(30,30,60,.22),0 0 0 2px #2c2c2c inset}
+.tcol.ring .phone{box-shadow:0 30px 60px rgba(30,30,60,.22),0 0 0 6px var(--ring)}
+.tlab{margin-top:16px;text-align:center;max-width:calc(390px * var(--sc) + 10px);min-height:62px}
+.tlab b{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:800}
+.tlab span{display:block;font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.ans{margin-top:10px;width:calc(390px * var(--sc));background:var(--cream);border-radius:16px;padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:left}
+.ans label{display:flex;flex-direction:column;font-size:11px;color:var(--muted);background:var(--white);border-radius:10px;padding:5px 9px 4px;min-width:0}
+.ans select{font-size:13.5px;font-weight:700;color:var(--ink);padding:1px 0;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23777' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 2px center no-repeat;width:100%;padding-right:14px;text-overflow:ellipsis}
+.finger{position:absolute;z-index:30;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(30,30,60,.35),0 6px 18px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:left .38s var(--ease),top .38s var(--ease),transform .12s,opacity .2s}
+.finger.on{opacity:1}.finger.press{transform:scale(.72)}
+
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:56px}
+@media(max-width:800px){.ideas{grid-template-columns:1fr}}
+.idea{background:var(--cream);border-radius:16px;padding:22px 24px;cursor:pointer;transition:background .15s}
+.idea:hover{background:var(--cream2)}
+.idea:last-child{grid-column:1/-1}
+.idea .n{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:800}
+.idea h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-top:4px;line-height:1.28;color:var(--ink)}
+.idea p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.idea .kept{font-size:13.5px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.qr{position:relative;overflow:hidden;display:flex;gap:26px;align-items:center;color:#fff;border-radius:20px;padding:30px 32px;margin-top:40px;flex-wrap:wrap;background:#4B3EED}
+.qr>*{position:relative;z-index:2}
+.qr .circ2{position:absolute;right:-70px;top:-170px;width:340px;height:340px;border-radius:50%;background:#F3B197;opacity:.95;z-index:1}
+.qr img.code{width:135px;height:135px;background:#fff;border-radius:12px;image-rendering:pixelated;padding:0}
+.qr h3{font-size:25px;font-weight:800;letter-spacing:-.02em}
+.qr p{font-size:15.5px;color:rgba(255,255,255,.92);margin-top:4px;max-width:480px}
+.qr .demo{margin-left:auto;background:#fff;color:#4B3EED;height:48px;padding:0 24px;font-size:16.5px}
+@media(max-width:1080px){.qr img.code,.qr .circ2{display:none}}
+@media(max-width:700px){.qr .demo{margin-left:0}}
+
+/* ---- inside the phone: Melba as it ships. Every internal class is mb- ---- */
+.scr{position:absolute;inset:12px;border-radius:46px;overflow:hidden;color-scheme:only light;
+  --c-bg:#FEF2F2; --c-card:#FFFFFF; --c-ink:#1B1640; --c-ink2:#46416B; --c-mute:#8C88A6; --c-line:#F1E2E2; --c-chip:#FFFFFF; --c-sel:#E9E7FF;
+  --c-vio:#4B3EED; --c-vio2:#6A5EF5; --c-tile:#E7E5FF; --c-gold:#F2A93B; --c-peach:#F3B197; --c-green:#2FA55B;
+  background:var(--c-bg);color:var(--c-ink);font-family:'Outfit',-apple-system,'Helvetica Neue',sans-serif;display:flex;flex-direction:column}
+.phone.dk .scr{--c-bg:#17123F; --c-card:#231C5A; --c-ink:#F7F5FF; --c-ink2:#D4D0F2; --c-mute:#9D97C9; --c-line:#2F2770; --c-chip:#231C5A; --c-sel:#352C8A; --c-tile:#2C2470; --c-vio2:#9D93FF}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font-size:15px;font-weight:600;font-family:-apple-system,sans-serif;position:relative;z-index:6;color:var(--c-ink)}
+.sb.w{color:#fff}
+.sb .isl{position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none;position:relative;z-index:4}
+.toast{position:absolute;left:50%;bottom:160px;transform:translateX(-50%) translateY(10px);background:rgba(27,22,64,.95);color:#fff;font:600 13.5px/1.3 'Outfit',sans-serif;padding:10px 15px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none;z-index:40;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.pulse{animation:pulse 1.6s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(75,62,237,.95)}100%{box-shadow:0 0 0 16px rgba(75,62,237,0)}}
+.phone.pulse{animation:pring 1.6s ease-out 2}
+@keyframes pring{0%{box-shadow:0 0 0 0 rgba(75,62,237,.9)}100%{box-shadow:0 0 0 26px rgba(75,62,237,0)}}
+.mb-tap{animation:tapme 1.8s ease-out infinite}
+@keyframes tapme{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+
+/* today: their paywall as captured */
+.mb-cap{position:relative;flex:1;min-height:0;cursor:pointer;background:#FEF2F2}
+.mb-cap img{position:absolute;left:0;right:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.mb-cap .tdots{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:center;gap:5px;z-index:3}
+.mb-cap .tdots i{width:6px;height:6px;border-radius:3px;background:rgba(27,22,64,.25)}
+.mb-cap .tdots i.on{width:18px;background:#4B3EED}
+.mb-today{position:absolute;left:12px;right:12px;bottom:40px;z-index:3;border:1.5px dashed rgba(27,22,64,.5);border-radius:12px;padding:9px 11px;text-align:center;font-size:12px;line-height:1.5;color:#1B1640;background:rgba(255,255,255,.95)}
+
+/* step 1: the ad, as a Reels frame */
+.mb-ad{position:relative;flex:1;min-height:0;background:#000;color:#fff;overflow:hidden}
+.mb-ad video,.mb-ad>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 36%}
+.mb-ad::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));pointer-events:none}
+.mb-ad .top{position:absolute;left:0;right:0;top:50px;z-index:3;display:flex;justify-content:space-between;padding:6px 18px;font-weight:700;font-size:20px}
+.mb-ad .rail{position:absolute;right:12px;bottom:190px;z-index:3;display:flex;flex-direction:column;gap:20px;align-items:center}
+.mb-ad .rail svg{width:28px;height:28px}
+.mb-ad .cap{position:absolute;left:16px;right:70px;bottom:94px;z-index:3}
+.mb-ad .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+.mb-ad .who img{width:32px;height:32px;border-radius:50%;border:1.5px solid #fff}
+.mb-ad .who small{font-weight:500;opacity:.8}
+.mb-ad .hk{margin-top:8px;font-size:14.5px;line-height:1.35}
+.mb-ad .tr{margin-top:4px;font-size:12px;opacity:.78;line-height:1.35}
+.mb-ad .lm{position:absolute;left:16px;right:16px;bottom:34px;z-index:3;height:48px;border-radius:10px;background:#fff;color:#1B1640;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+
+/* the paywall: their composition — artwork on top, two plans, the free-trial toggle, laurel, reviews, rating tiles, press */
+.mb-pw{display:flex;flex-direction:column;height:100%;background:var(--c-bg)}
+.mb-x{position:absolute;right:18px;top:56px;z-index:7;width:32px;height:32px;border-radius:50%;background:rgba(27,22,64,.34);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff}
+.mb-x svg{width:13px;height:13px}
+.mb-hero{position:relative;height:226px;margin-top:-50px;overflow:hidden;background:#4B3EED}
+.mb-hero img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:center 100%}
+.mb-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(0deg,rgba(20,14,70,.72),rgba(20,14,70,0))}
+.mb-hero .lbl{position:absolute;left:16px;bottom:13px;right:70px;z-index:2;color:#fff}
+.mb-hero .lbl small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;opacity:.9}
+.mb-hero .lbl b{display:block;font-size:15.5px;font-weight:700;line-height:1.2;margin-top:2px}
+.mb-hero .pp{position:absolute;right:16px;bottom:12px;z-index:2;width:46px;height:46px;border-radius:50%;background:#fff;color:#4B3EED;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.mb-hero .pp svg{width:17px;height:17px;margin-left:2px}
+.mb-ey{margin:16px 22px 0;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--c-vio2)}
+.mb-h{font-size:27px;font-weight:800;line-height:1.1;letter-spacing:-.01em;padding:4px 22px 0;text-wrap:balance;border-radius:12px}
+.mb-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 22px 0}
+.mb-chips span{height:26px;padding:0 11px;border-radius:999px;background:var(--c-chip);border:1px solid var(--c-line);color:var(--c-ink2);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+.mb-chips span i{width:6px;height:6px;border-radius:50%;background:var(--c-vio)}
+.mb-lau{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 22px 0;border-radius:10px;white-space:nowrap;color:var(--c-vio2)}
+.mb-lau .lf{flex:none;width:18px;height:40px;background:var(--c-vio2);-webkit-mask:url(img/laurel.png) center/contain no-repeat;mask:url(img/laurel.png) center/contain no-repeat}
+.mb-lau .lf.r{transform:scaleX(-1)}
+.mb-lau .mid{text-align:center;line-height:1.15}
+.mb-lau .mid b{display:block;font-size:13px;font-weight:700;color:var(--c-ink)}
+.mb-lau .mid span{font-size:14px;letter-spacing:1px;color:var(--c-gold)}
+.mb-bens{margin:12px 22px 0;display:flex;flex-direction:column;gap:9px;border-radius:12px}
+.mb-bens div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.35;color:var(--c-ink2)}
+.mb-bens i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--c-vio);color:#fff;display:grid;place-items:center}
+.mb-bens i svg{width:11px;height:11px}
+.mb-bens b{color:var(--c-ink);font-weight:700}
+.mb-plans{margin:16px 16px 0;display:flex;flex-direction:column;gap:9px;border-radius:18px}
+.mb-plan{position:relative;display:flex;align-items:center;gap:12px;text-align:left;width:100%;border-radius:16px;background:var(--c-card);border:1.5px solid var(--c-line);padding:13px 14px;color:var(--c-ink)}
+.mb-plan .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--c-mute);display:grid;place-items:center}
+.mb-plan.on{border:2px solid var(--c-vio);background:color-mix(in srgb,var(--c-card) 90%,#4B3EED);padding:12.5px 13.5px}
+.mb-plan.on .rd{border-color:var(--c-vio);background:var(--c-vio);color:#fff}
+.mb-plan.on .rd svg{width:12px;height:12px}
+.mb-plan .nm{flex:1;min-width:0}
+.mb-plan .nm b{display:block;font-size:16.5px;font-weight:700}
+.mb-plan .nm small{display:block;font-size:12.5px;color:var(--c-mute);line-height:1.3}
+.mb-plan .pr{text-align:right;flex:none}
+.mb-plan .pr b{display:block;font-size:16px;font-weight:700}
+.mb-plan .pr small{display:block;font-size:12px;color:var(--c-mute)}
+.mb-plan.on .pr small{color:var(--c-vio2);font-weight:700}
+.mb-plan .tag{position:absolute;right:12px;top:-10px;height:20px;padding:0 9px;border-radius:999px;background:var(--c-vio);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;display:flex;align-items:center}
+.mb-tog{display:flex;align-items:center;justify-content:space-between;width:100%;margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--c-card);border:1px solid var(--c-line);font-size:14.5px;font-weight:600;color:var(--c-ink);text-align:left}
+.mb-tog .sw{flex:none;width:46px;height:28px;border-radius:999px;background:var(--c-line);position:relative;transition:background .2s}
+.mb-tog .sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
+.mb-tog.on .sw{background:var(--c-vio)}
+.mb-tog.on .sw::after{transform:translateX(18px)}
+.mb-tl{margin:12px 16px 0;padding:12px 14px 4px;border-radius:16px;background:var(--c-card);border:1px dashed var(--c-line)}
+.mb-tl>div{display:flex;gap:10px;position:relative;padding-bottom:10px}
+.mb-tl>div::before{content:"";position:absolute;left:8px;top:18px;bottom:0;width:2px;background:var(--c-line)}
+.mb-tl>div:last-child::before{display:none}
+.mb-tl i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c-vio);margin-top:1px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c-vio) 20%,transparent)}
+.mb-tl i.o{background:var(--c-card);border:2px solid var(--c-vio);box-shadow:none}
+.mb-tl b{display:block;font-size:13.5px;font-weight:700}
+.mb-tl span{display:block;font-size:12.5px;color:var(--c-mute);line-height:1.3}
+.mb-sec{margin:18px 16px 0;border-radius:18px}
+.mb-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb-tiles div{border-radius:16px;background:var(--c-tile);padding:13px 8px 11px;text-align:center}
+.mb-tiles b{display:block;font-size:25px;font-weight:800;color:var(--c-vio2);line-height:1.05}
+.mb-tiles b em{font-style:normal;color:var(--c-gold);font-size:20px}
+.mb-tiles span{display:block;font-size:11.5px;color:var(--c-ink2);margin-top:3px;font-weight:600}
+.mb-rev{border-radius:16px;background:var(--c-card);padding:13px 15px;margin-top:8px}
+.mb-rev .st{color:var(--c-gold);font-size:13px;letter-spacing:1.5px}
+.mb-rev q{display:block;font-size:14.5px;line-height:1.4;color:var(--c-ink);margin-top:4px;quotes:"“" "”"}
+.mb-rev .by{font-size:12px;color:var(--c-mute);margin-top:6px}
+.mb-press{border-radius:16px;background:#fff;padding:16px 16px 14px;margin-top:8px;text-align:center}
+.mb-press q{display:block;font-size:18px;line-height:1.25;font-weight:700;color:#4B3EED;quotes:"«\00a0" "\00a0»"}
+.mb-press .eng{font-size:12.5px;color:#6C6790;margin-top:6px;line-height:1.35}
+.mb-press .by{margin-top:8px;font-size:15px;font-weight:800;letter-spacing:.2em;color:#1B1640}
+.mb-legal{font-size:10.5px;color:var(--c-mute);line-height:1.45;text-align:center;padding:14px 22px 16px}
+.mb-foot{border-top:1px solid var(--c-line);padding:10px 20px 26px;background:var(--c-bg)}
+.mb-help{font-size:12.5px;color:var(--c-mute);text-align:center;margin-bottom:8px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-help b{color:var(--c-ink)}
+.mb-cta{display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;background:var(--c-vio);color:#fff;font:600 17px/1 'Outfit',sans-serif;width:100%;box-shadow:0 8px 22px rgba(75,62,237,.35)}
+.mb-links{display:flex;justify-content:center;gap:16px;font-size:11.5px;color:var(--c-mute);margin-top:8px;font-weight:600}
+
+/* step 4: in the app — all set + invite, or home after the X */
+.mb-app{display:flex;flex-direction:column;height:100%;background:var(--c-bg)}
+.mb-hd{display:flex;align-items:center;gap:10px;padding:4px 18px 10px}
+.mb-hd img{height:24px;width:auto}
+.phone.dk .mb-hd img{filter:brightness(0) invert(1)}
+.mb-hd .av{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--c-vio2);color:var(--c-vio2);display:grid;place-items:center;font-size:13px;font-weight:700}
+.mb-ok{display:flex;gap:10px;align-items:center;margin:0 16px;padding:12px 14px;border-radius:16px;background:var(--c-card);font-size:13.5px;color:var(--c-ink2);line-height:1.4;border:1px solid var(--c-line)}
+.mb-ok svg{flex:none;width:22px;height:22px;color:var(--c-vio2)}
+.mb-ok b{display:block;font-size:14.5px;color:var(--c-ink)}
+.mb-play{margin:12px 16px 0;border-radius:20px;background:#4B3EED;color:#fff;padding:18px;position:relative;overflow:hidden;min-height:150px}
+.mb-play::after{content:"";position:absolute;right:-70px;top:-70px;width:170px;height:170px;border-radius:50%;background:#F3B197;opacity:.9}
+.mb-play>*{position:relative;z-index:2}
+.mb-play small{font-size:11.5px;font-weight:700;letter-spacing:.12em;opacity:.85}
+.mb-play b{display:block;font-size:24px;font-weight:800;line-height:1.1;margin-top:4px;max-width:220px}
+.mb-play span{display:inline-flex;margin-top:12px;height:38px;padding:0 16px;border-radius:999px;background:#fff;color:#4B3EED;font-weight:700;font-size:14.5px;align-items:center;gap:7px}
+.mb-inv{display:flex;gap:12px;align-items:center;margin:10px 16px 0;padding:12px 14px;border-radius:16px;background:var(--c-tile);font-size:13px;color:var(--c-ink2);line-height:1.35}
+.mb-inv .hh{flex:none;width:40px;height:40px;border-radius:12px;background:#F3B197;display:grid;place-items:center;font-size:20px}
+.mb-inv b{display:block;font-size:14.5px;color:var(--c-ink)}
+.mb-rw{display:flex;align-items:baseline;justify-content:space-between;padding:18px 18px 8px}
+.mb-rw h5{font-size:17px;font-weight:700}
+.mb-rw a{font-size:13px;color:var(--c-vio2);font-weight:700;text-decoration:none}
+.mb-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.mb-card{border-radius:14px;overflow:hidden;aspect-ratio:1;position:relative;background:#4B3EED}
+.mb-card img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover}
+.mb-tabbar{flex:none;display:flex;justify-content:space-around;padding:8px 10px 26px;border-top:1px solid var(--c-line);background:var(--c-bg);font-size:10.5px;color:var(--c-mute);font-weight:600}
+.mb-tabbar span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.mb-tabbar span.on{color:var(--c-vio2)}
+.mb-tabbar svg{width:22px;height:22px}
+.mb-set{display:flex;flex-direction:column;height:100%;background:var(--c-bg)}
+.mb-set .il{height:250px;margin-top:-50px;position:relative;overflow:hidden;flex:none}
+.mb-set .il img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.mb-set h3{font-size:28px;font-weight:800;text-align:center;margin:16px 22px 4px}
+.mb-set .lead{font-size:14.5px;color:var(--c-ink2);text-align:center;margin:0 26px 14px;line-height:1.4}
+.mb-step{margin:10px 16px 0;padding:14px;border-radius:16px;background:var(--c-card);border:1px solid var(--c-line)}
+.mb-step small{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--c-vio2)}
+.mb-step b{display:block;font-size:16.5px;font-weight:700;margin-top:2px}
+.mb-step p{font-size:13px;color:var(--c-mute);margin-top:2px;line-height:1.35}
+.mb-step .bt{margin-top:10px;height:44px;border-radius:999px;background:var(--c-vio);color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;width:100%}
+.mb-step .bt.o{background:transparent;border:1.5px solid var(--c-vio);color:var(--c-vio2)}
+.mb-step.ep{display:flex;gap:12px;align-items:center}
+.mb-step.ep img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <img class="logo-mb" src="img/logo.png" alt="melba">
+  <span class="sep"></span><span class="lbl">Growth audit · by Adapty</span>
+  <div class="tabs"><button data-v="over" class="on">Overview</button><button data-v="pw">Prototype</button></div>
+  <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+</div></nav>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+  <header class="hero hero-frame">
+    <div class="circ" aria-hidden="true"></div>
+    <div class="waves" id="waves" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">Growth audit · December 2026 · Prepared by Adapty</div>
+        <h1>You ask fifteen questions about the two of them. <em>Let the paywall answer.</em></h1>
+        <p class="lead">Before any price, Melba learns both names, how long they’ve been together, their primary goal and three topics to explore. Here is your same blush paywall, with the violet button and the 7 days free. It now opens on that goal and on an episode from the topics they picked, with the Duo Pass priced for two, in your design and at your prices.</p>
+        <div class="cta-row">
+          <button class="btn-w" data-open="pw">Open the three paywalls</button>
+          <button class="btn-o" data-walk>▶ Watch the 30-second walkthrough</button>
+        </div>
+        <p class="byline">Built from a walkthrough of Melba on iOS, your App Store listing, melba.app and your ads in the Meta Ad Library.</p>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="img/welcome.jpg" style="left:0;top:78px;transform:rotate(-8deg)" alt="">
+        <img src="img/start.jpg" style="left:29%;top:14px;transform:rotate(-1deg);z-index:2" alt="">
+        <img src="img/name.jpg" style="left:58%;top:86px;transform:rotate(7deg)" alt="">
+        <img class="j" src="img/icon.jpg" alt="">
+      </div>
+    </div>
+  </header>
+
+  <div class="stats"><div class="wrap">
+    <div class="stat"><b><i>★</i> 4.8</b><span>from 1,135 ratings on the US App Store</span></div>
+    <div class="stat"><b>1M+</b><span>couples worldwide, says your listing</span></div>
+    <div class="stat"><b>50+</b><span>guided experiences, 30 minutes each</span></div>
+    <div class="stat"><b>15</b><span>questions about the couple before the first price</span></div>
+  </div></div>
+
+  <section class="sec"><div class="wrap about">
+    <div>
+      <div class="kick">What this is</div>
+      <h2 class="sec-h">We rebuilt your paywall around <b>what the couple just told you</b>.</h2>
+      <p class="sec-p">Adapty powers subscriptions for 30,000+ apps, so we see what moves purchases across the market. Nearly 500 apps build their paywalls and onboarding in Adapty Flow Builder, and millions of dollars in subscription revenue pass through it every month. For Melba we looked at one thing: the paywall. The welcome, the questions and the sign-up stay as they are.</p>
+      <div class="flowp">
+        <div class="k2">Your paywall in a first session today</div>
+        <div><i>1</i><span>The tracking prompt, then “Welcome to Melba, your intimacy guide”, “Are you ready for an adventure?” and “Start your sexploration” with +1M Downloads and 4.8. <b>Kept, ATT first included.</b></span></div>
+        <div><i>2</i><span>Fifteen questions: “Your name”, your partner’s name, “How long have you been together?”, “What’s your primary goal with Melba?”, three 1-to-5 scales, “How often do you try new things in bed?”, the barrier, three intimacy topics. <b>Kept, and now carried onto the paywall.</b></span></div>
+        <div><i>3</i><span>Four loaders (Gottman, therapists, ELLE), “Your experiences are ready!”, the invite, then the paywall: purple artwork, two plans, a free-trial toggle, a laurel, reviews, rating tiles, a press quote. The same for every couple. <b>Now it names their goal, opens on an episode from their topics, prices the Duo Pass for two and spells out the 7 days.</b></span></div>
+        <div><i>4</i><span>The X. <b>Straight into the app, on “Let’s get busy”. No second paywall.</b></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="note"><h4><i>1</i>Your design, not ours</h4><p>Your #FEF2F2 blush screens and white cards, the #4B3EED violet pill button, the free-trial toggle and the laurel of your paywall, your light-violet rating tiles, your guided-episode covers, the wavy lines of your icon. Outfit, the face of your App Store art and melba.app. Dark mode is our approximation from the deep violet of your player.</p></div>
+      <div class="note"><h4><i>2</i>Your prices, as published</h4><p>Your US App Store in-app purchases list Melba Premium (1 year) and Duo Pass at $119.99 and Melba Premium (1 month) at $19.99; your FAQ puts the 7-day free trial on the yearly plan and none on monthly. $119.99 ÷ 12 = $10.00 a month, ÷ 2 partners = $5.00 each, since partner access is included. Against 12 × $19.99 = $239.88, yearly saves 50%. No invented discount or timer.</p></div>
+      <div class="note"><h4><i>3</i>You may have tested some of this</h4><p>We saw one walkthrough, and its paywall frames were blurred, so we read their layout and order, not every word. The notification and newsletter asks also sit before the paywall today; ATT stays first either way. Tell us what you already ran and we will go deeper on the rest.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Your ads, from the Meta Ad Library</div>
+    <h2 class="sec-h">Each ad makes one promise about the couple. <b>The paywall should keep it.</b></h2>
+    <p class="sec-p">The Meta Ad Library holds about 140 Melba_app ads, almost all French videos quoting ELLE, run between late December 2025 and mid-September 2026; none is running this week. They open on one line a partner would say: she’ll never try it, we were stuck in a routine, always the same position. Each ends on your App Store page, where the same fifteen questions and the same paywall wait. The three that ran longest become the three phones.</p>
+    <div class="entries" id="entries"></div>
+    <div class="asa"><span>“Want to spice things up in your bedroom? 🌶️🌶️🌶️”</span><span>“Meet Melba, the ultimate intimacy app for couples!”</span>Its English copy, run on the same French videos in February 2026</div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">The five ideas</div>
+    <h2 class="sec-h">Ranked by what we would <b>test first</b>.</h2>
+    <p class="sec-p">Tap any of them to open that change on all three phones.</p>
+    <div class="list" id="list"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Potential outcome</div>
+    <h2 class="sec-h">Five changes, <b>one paywall every couple goes through</b>.</h2>
+    <div class="outc">
+      <div class="osh">
+        <img class="ph" src="img/tropic.jpg" alt="">
+        <div class="k">Run together</div>
+        <h3>Every couple’s goal answered on the paywall, priced for the two of them</h3>
+        <div class="nums"><div><b>+15–20%</b><span>purchases</span></div><div><b>+10–15%</b><span>ARPU, from more yearly plans</span></div></div>
+        <p class="cap">Each goal’s paywall runs as its own A/B test against today’s, judged on revenue per paywall view.</p>
+      </div>
+      <div class="dos">
+        <div class="do"><div class="k">Do this week</div><h4>Pass the goal, the topics and the names to the paywall</h4><p>Your flow already holds them: it greets Julia, asks for Jay, and says “Your experiences are ready!”. In Flow Builder the headline, the episode on top and the order of the benefits read them. Live without an app release.</p></div>
+        <div class="do"><div class="k">Then</div><h4>Price the Duo Pass for two, and spell out the 7 days</h4><p>Your plans, your toggle and your button stay. Yearly is ticked with $5.00 each a month and the 7 days on it; day 8 is written out before anyone taps.</p></div>
+        <div class="do"><div class="k">And measure</div><h4>Revenue per paywall view, by goal</h4><p>Adapty reports trials, conversions and refunds per goal, plan and storefront, so you see which couples start the trial and which go straight to yearly.</p></div>
+      </div>
+    </div>
+    <div class="endcta"><button class="btn-k" data-open="pw">Open the prototype</button><a class="btn-l" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+    <p class="foot">Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps, not measured lift for Melba. Prices are your US App Store in-app purchases, December 2026: Melba Premium (1 year) $119.99, Duo Pass $119.99, Melba Premium (1 month) $19.99. The 7-day free trial on the yearly plan, and none on monthly, is from the FAQ and the terms of sale on melba.app; the one-week trial on the Duo Pass is on the iOS purchase sheet in the walkthrough. 4.8 from 1,135 ratings is the US App Store, December 2026; “Trusted by over 1M+ couples worldwide”, “50+ guided experiences”, “30 minutes of guided connection”, “10+ categories”, “Free partner access included” and “Created in Paris with relationship experts” are from your App Store listing; “new episodes every month” and “programs and challenges” are from melba.app. The reviews are verbatim from the US App Store. The ELLE line is quoted as your ads quote it. The episode covers and topic names are from your App Store screenshots; the questions, Julia, Jay and the onboarding order are from a walkthrough of Melba on iOS, whose paywall frames are shown as captured on the Today step. The ads are from the Meta Ad Library, December 2026. $10.00 is $119.99 ÷ 12; $5.00 is that ÷ 2; 50% compares $119.99 with 12 × $19.99 = $239.88.</p>
+  </div></section>
+</div>
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-pw">
+  <div class="wrap pwv">
+    <div class="kick">Prototype · one paywall, three ads in</div>
+    <h1>Three ads, three couples. <b>One paywall answers each.</b></h1>
+    <p class="sub">A husband sure she’ll never try it, a couple stuck in a routine, two people tired of the same position. Same prices, same design. Tap the steps, or tap inside any phone: pick a plan, flip the trial, start it, close it. Change the goal, topic or vibe under a phone and its paywall rewrites itself.</p>
+    <div class="tools">
+      <div class="seg" id="theme"><button data-th="light" class="on">Light</button><button data-th="dark">Dark</button></div>
+      <div class="seg" id="lang"><button class="on">English</button></div>
+      <button class="wt" id="wt" data-walk>▶ 30-second walkthrough</button>
+    </div>
+    <div class="steps" id="steps">
+      <button data-st="today" class="td">Today</button><button data-st="ad">1 · The ad</button><button data-st="pw" class="on">2 · The paywall</button><button data-st="plans">3 · Plans</button><button data-st="open">4 · In the app</button>
+    </div>
+    <p class="stcap" id="stcap"></p>
+    <div class="dcap" id="dcap"><div class="dcap-in"><span id="dtx"></span><div class="pr"><i id="dpr"></i></div></div></div>
+    <div class="trio" id="trio"></div>
+    <div class="ideas" id="ideas"></div>
+    <div class="qr">
+      <div class="circ2" aria-hidden="true"></div>
+      <img class="code" src="img/qr.svg" alt="QR code to this prototype">
+      <div><h3>Try it on your phone</h3><p>Scan to open the three paywalls in your hand. Every screen is buildable in Adapty Flow Builder and testable against today’s.</p></div>
+      <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var $=function(s,r){ return (r||document).querySelector(s); }, $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+function SV(d,w,fill){ return '<svg viewBox="0 0 24 24" fill="'+(fill||'none')+'" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; }
+var XI=SV('<path d="M6 6l12 12M18 6 6 18"/>',2.6), CHECK=SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3.2);
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
+var G={ theme:'light', step:'pw' };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* your onboarding's answers, in its words: goals and topics from your App Store art, vibes from the walkthrough */
+var GOAL={exp:['Dare to experiment'],con:['Deeper connection'],drv:['Increased drive'],love:['Lasting love']};
+/* topic: label, phrase, your episode cover, its title */
+var TOP={
+  tech:['New techniques','new techniques','ep-rules','The one that stretched the rules'],
+  mind:['Mindfulness','mindful intimacy','ep-moment','Living in the moment'],
+  conn:['Connection exercises','new ways to connect','ep-explored','The one where they explored'],
+  role:['Roleplaying','a little roleplay','ep-coworkers','The ones who were coworkers'],
+  out:['Out of bed experiences','experiences out of bed','ep-painted','Those who painted'],
+  adv:['New adventures','a new adventure','ep-tongue','The one that left her tongue tied']
+};
+var VIBE={conn:['Connection'],sens:['Sensuality'],play:['Playful']};
+var ME='Julia', HE='Jay';
+/* benefits, in your listing's and your site's words */
+var BEN={
+  eps:'<b>50+ guided experiences</b>, 30 minutes each, a voice guiding you both',
+  duo:'<b>'+HE+' joins free:</b> one Duo Pass, partner access included',
+  pros:'<b>Created in Paris with relationship experts</b>',
+  lim:'<b>You set the limits:</b> leave out any practice you don’t want',
+  cat:'<b>10+ categories</b>, from massages to roleplay',
+  fresh:'<b>New episodes every month</b>, plus programs and challenges'
+};
+function benList(c){
+  if(c.vb==='sens') return ['eps','lim','pros'];
+  if(c.vb==='play') return ['cat','fresh','duo'];
+  return ['eps','duo','pros'];
+}
+function headline(c){
+  var t=TOP[c.tp][1];
+  if(c.g==='exp') return 'Dare to try '+t+', together';
+  if(c.g==='drv') return 'Bring the desire back with '+t;
+  if(c.g==='love') return 'Bring back the honeymoon phase (for good)';
+  return 'Feel closer, 30 minutes at a time';
+}
+/* prices: your App Store in-app purchases; trial: your FAQ */
+var PL={
+  y:{n:'Yearly',sub:'7 days free, then $119.99 a year',p:'$119.99',pm:'$5.00 each / month',tag:'SAVE 50% · 7 DAYS FREE'},
+  m:{n:'Monthly',sub:'No free trial · cancel anytime',p:'$19.99',pm:'per month'}
+};
+/* verbatim US App Store reviews, one per goal */
+var REV={
+  love:['We’ve been married 16 years, together for 21 and things are good but we try to keep it interesting in the bedroom. We were actually pleasantly surprised with Melba.','Mitch_jt86'],
+  con:['We’ve been married 16 years, together for 21 and things are good but we try to keep it interesting in the bedroom. We were actually pleasantly surprised with Melba.','Mitch_jt86'],
+  exp:['Tried it right away and took us out of our comfort zone immediately. WOW. We tried new moves that I’ll know I’ll do again.','benrusco1973'],
+  drv:['My girlfriend and I are loving this app. It’s comfortable and fun and hot at the same time.','whereitleads']
+};
+
+/* the three phones: the three Melba ads that ran longest on Meta */
+var PH=[
+  {ad:'wife',g:'con',tp:'conn',vb:'sens',ring:'#E5484D',mt:'Meta · FR',
+   hook:'“Ma femme ne voudra jamais essayer ce jeu s*xy…” On parie ? 😏',tr:'“My wife will never try this sexy game…” Want to bet?',
+   lab:['She’ll never try it','“…et respecte ses limites et ses envies.” Feb 12 – Sep 13, 2026.']},
+  {ad:'apero',g:'drv',tp:'tech',vb:'play',ring:'#4B3EED',mt:'Meta · FR',
+   hook:'Ma femme a annulé notre soirée apéro avec les copains… 😏 Elle est ACCRO à ce guide audio érotique pour les couples !',tr:'My wife cancelled our drinks with friends… She’s HOOKED on this erotic audio guide for couples!',
+   lab:['Out of the routine','“On est sortis de notre routine…” Feb 18 – Sep 13, 2026.']},
+  {ad:'papa',g:'exp',tp:'role',vb:'play',ring:'#E8946F',mt:'Meta · FR',
+   hook:'La position papa-maman lumière éteinte ? Maintenant, on essaie de nouveaux trucs toutes les semaines…',tr:'Missionary with the lights off? Now we try something new every week…',
+   lab:['Something new every week','“Nouvelles envies, jeux de pouvoir, massages…” Feb 12 – Sep 12, 2026.']}
+];
+var COL=PH.map(function(){ return {}; });
+function initCol(i,keep){ var c=COL[i], p=PH[i]; if(!keep||!c.g){ c.g=p.g; c.tp=p.tp; c.vb=p.vb; } c.pl='y'; c.tk=0; return c; }
+PH.forEach(function(p,i){ initCol(i); });
+
+var TCAP={
+  today:'<b>Today.</b> After “Your experiences are ready!” and the invite: purple artwork, two plans, a free-trial toggle, a laurel, then reviews, rating tiles and a press quote. Blurred in the capture we had; shown as captured. Tap through all three frames.',
+  ad:'<b>Step 1.</b> The ad, as it ran on Meta. Tap “Download”: after the install and your fifteen questions, the paywall opens.',
+  pw:'<b>Step 2. Proposed:</b> the paywall names the goal they picked and opens on an episode from their topic, with the benefits in the order their vibe needs.',
+  plans:'<b>Step 3. Proposed:</b> your two plans and your toggle, Yearly ticked with $5.00 each a month and the 7 days on it, day 8 spelled out, then your rating tiles, a review for their goal and ELLE.',
+  open:'<b>Step 4.</b> After the trial starts: “You’re all set”, an invite for Jay and their episode, ready. The X lands in the app too. No second paywall.'
+};
+
+function sb(w){ return '<div class="sb'+(w?' w':'')+'"><span>9:41</span><i class="isl"></i><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="14" height="8" rx="2" fill="currentColor"/></svg></span></div>'; }
+
+/* today: your paywall, as captured */
+var TODAY=['img/today-0.jpg','img/today-1.jpg','img/today-2.jpg'];
+var TNOTE=['1 of 3 · The paywall: purple artwork, a headline, two plans, the free-trial toggle, your laurel. The same for every couple.','2 of 3 · Scrolling: three reviews, then two store rating tiles.','3 of 3 · A press quote and the button with the annual price. No goal, topic or partner named.'];
+function scrToday(i){ var k=COL[i].tk||0;
+  return sb()+'<div class="mb-cap" data-act="tnext"><img src="'+TODAY[k]+'" alt=""><div class="tdots">'+TODAY.map(function(x,n){ return '<i'+(n===k?' class="on"':'')+'></i>'; }).join('')+'</div><div class="mb-today">'+TNOTE[k]+' Tap to go on.</div></div>'; }
+
+/* step 1: the ad as a Reels frame */
+function scrAd(i){ var p=PH[i];
+  return '<div class="mb-ad"><video src="img/ad-'+p.ad+'.mp4" poster="img/ad-'+p.ad+'.jpg" muted loop playsinline autoplay></video>'+sb(1)+
+    '<div class="top"><span>Reels</span><span>'+SV('<circle cx="12" cy="12" r="3"/><path d="M4 4h16v16H4z"/>',2).replace('<svg','<svg width="22" height="22"')+'</span></div>'+
+    '<div class="rail"><span>'+SV('<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/>',2)+'</span><span>'+SV('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',2)+'</span><span>'+SV('<path d="M22 3 11 14M22 3l-7 19-4-8-8-4z"/>',2)+'</span></div>'+
+    '<div class="cap"><div class="who"><img src="img/icon.jpg" alt=""><span>Melba_app <small>· Sponsored</small></span></div><div class="hk">'+esc(p.hook)+'</div><div class="tr">'+esc(p.tr)+'</div></div>'+
+    '<button class="lm mb-tap" data-act="install"><span>Download</span><span>›</span></button></div>'; }
+
+/* the paywall: your composition, opening on their goal */
+function planHTML(i,k){ var c=COL[i], P=PL[k], on=c.pl===k;
+  return '<button class="mb-plan'+(on?' on':'')+'" data-act="plan" data-p="'+k+'">'+(P.tag?'<span class="tag">'+P.tag+'</span>':'')+'<span class="rd">'+(on?CHECK:'')+'</span><span class="nm"><b>'+P.n+'</b><small>'+P.sub+'</small></span><span class="pr"><b>'+P.p+'</b><small>'+P.pm+'</small></span></button>'; }
+function scrPW(i){
+  var c=COL[i], t=TOP[c.tp], r=REV[c.g], y=c.pl==='y';
+  var help=y?'<b>7 days free</b>, then $119.99 a year for you both':'<b>$19.99 a month</b> · no free trial';
+  var cta=y?'Start my 7-day free trial':'Subscribe for $19.99 a month';
+  var tl=y?'<div class="mb-tl" data-hl="tl"><div><i></i><span><b>Today · $0</b>Every episode open, for you and '+HE+'</span></div><div><i class="o"></i><span><b>Day 7</b>Your last free day</span></div><div><i class="o"></i><span><b>Day 8 · $119.99</b>for the year, unless you cancel at least 24 hours before in your Apple settings</span></div></div>':
+     '<div class="mb-tl" data-hl="tl"><div><i></i><span><b>Today · $19.99</b>No free trial on Monthly; the 7 days come with Yearly</span></div></div>';
+  return '<div class="mb-pw">'+sb(1)+'<button class="mb-x" data-act="x" aria-label="Close">'+XI+'</button>'+
+    '<div class="scr-body" style="padding-bottom:6px">'+
+    '<div class="mb-hero" data-hl="hero"><img src="img/'+t[2]+'.jpg" alt=""><div class="lbl"><small>PICKED FOR '+esc(t[0].toUpperCase())+'</small><b>'+esc(t[3])+'</b></div><span class="pp">'+PLAY+'</span></div>'+
+    '<div class="mb-ey">DUO PASS · FOR '+ME.toUpperCase()+' &amp; '+HE.toUpperCase()+'</div><div class="mb-h" data-hl="head">'+esc(headline(c))+'</div>'+
+    '<div class="mb-chips"><span><i></i>'+esc(GOAL[c.g][0])+'</span><span><i></i>'+esc(t[0])+'</span><span><i></i>'+esc(VIBE[c.vb][0])+'</span></div>'+
+    '<div class="mb-lau" data-hl="proof1"><i class="lf"></i><div class="mid"><b>Trusted by 1M+ couples</b><span>★★★★★</span></div><i class="lf r"></i></div>'+
+    '<div class="mb-bens" data-hl="bens">'+benList(c).map(function(k){ return '<div><i>'+CHECK+'</i><span>'+BEN[k]+'</span></div>'; }).join('')+'</div>'+
+    '<div class="mb-plans" data-hl="plans">'+planHTML(i,'y')+planHTML(i,'m')+
+      '<button class="mb-tog'+(y?' on':'')+'" data-act="tog"><span>Free trial enabled</span><span class="sw"></span></button></div>'+tl+
+    '<div class="mb-sec" data-hl="proof"><div class="mb-tiles"><div><b>4.8 <em>★</em></b><span>App Store · 1,135 ratings</span></div><div><b>1M+</b><span>couples worldwide</span></div></div>'+
+      '<div class="mb-rev"><div class="st">★★★★★</div><q>'+esc(r[0])+'</q><div class="by">'+esc(r[1])+' · App Store</div></div>'+
+      '<div class="mb-press"><q>Vivez des expériences sensuelles inédites en couple depuis votre chambre</q><div class="eng">“Enjoy new sensual experiences as a couple, from your own bedroom.”</div><div class="by">ELLE</div></div></div>'+
+    '<p class="mb-legal">Payment will be charged to your Apple Account at confirmation of purchase. Subscriptions automatically renew unless auto-renew is turned off at least 24 hours before the end of the current period. Manage or turn off auto-renew in your Account Settings.</p></div>'+
+    '<div class="scr-foot mb-foot"><div class="mb-help" data-hl="help">'+help+'</div><button class="mb-cta" data-act="buy">'+cta+'</button><div class="mb-links"><span>Restore</span><span>Terms</span><span>Privacy</span></div></div></div>';
+}
+
+/* step 4: in the app */
+var TABS='<div class="mb-tabbar"><span class="on">'+SV('<path d="M3 11l9-7 9 7v9H3z"/>',2)+'Home</span><span>'+SV('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',2)+'Explore</span><span>'+SV('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',2)+'Challenges</span><span>'+SV('<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/>',2)+'Favorites</span><span>'+SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/>',2)+'Profile</span></div>';
+function scrApp(i,mode){
+  var c=COL[i], t=TOP[c.tp];
+  if(mode==='open'){
+    return '<div class="mb-set">'+sb(1)+'<div class="il"><img src="img/tropic.jpg" alt=""></div><div class="scr-body">'+
+      '<h3>You’re all set</h3><p class="lead">'+(c.pl==='y'?'Your 7 days start today. Day 8: $119.99 for the year, for you both.':'Your Duo Pass is on, for you both.')+'</p>'+
+      '<div class="mb-step"><small>STEP 1</small><b>Invite your lover</b><p>'+HE+' joins free with your Duo Pass.</p><button class="bt" data-act="invite">Invite your lover</button></div>'+
+      '<div class="mb-step ep"><img src="img/'+t[2]+'.jpg" alt=""><div><small>TONIGHT</small><b>'+esc(t[3])+'</b><p>Guided episode · 30 min</p></div></div>'+
+      '<div style="padding:12px 16px 20px"><button class="mb-cta" data-act="play">Start guided experience</button></div></div></div>';
+  }
+  var others=Object.keys(TOP).filter(function(k){ return k!==c.tp; }).slice(0,4);
+  return '<div class="mb-app">'+sb()+'<div class="scr-body"><div class="mb-hd"><img src="img/logo.png" alt="melba"><span class="av">'+ME.charAt(0)+'</span></div>'+
+    '<div class="mb-ok">'+SV('<path d="M12 8v5M12 16v.5"/><circle cx="12" cy="12" r="9"/>',2)+'<div><b>Closed straight into the app</b>No second paywall. Your free episodes are here.</div></div>'+
+    '<div class="mb-play"><small>FOR '+esc(GOAL[c.g][0].toUpperCase())+'</small><b>Let’s get busy</b><span>'+PLAY.replace('<svg','<svg width="12" height="12"')+' Play</span></div>'+
+    '<div class="mb-inv"><span class="hh">💌</span><div><b>Invite '+HE+'</b>Melba is better with your partner.</div></div>'+
+    '<div class="mb-rw"><h5>Recommended for you</h5><a>See all</a></div><div class="mb-cards">'+others.map(function(k){ return '<div class="mb-card"><img src="img/'+TOP[k][2]+'.jpg" alt="'+esc(TOP[k][3])+'"></div>'; }).join('')+'</div><div style="height:20px"></div></div>'+TABS+'</div>';
+}
+
+function stepScr(st){ return st==='plans'?'pw':st; }
+function phoneHTML(i){
+  var c=COL[i], s=c.scr, inner;
+  if(s==='today') inner=scrToday(i); else if(s==='ad') inner=scrAd(i); else if(s==='open'||s==='closed') inner=scrApp(i,s); else inner=scrPW(i);
+  return '<div class="phone'+(G.theme==='dark'?' dk':'')+'"><section class="scr" data-s="'+s+'">'+inner+'<div class="toast"></div></section></div>';
+}
+function drawCol(i,keep){
+  var box=$('#trio .tcol[data-i="'+i+'"] .pbox'); if(!box) return;
+  var ph=box.querySelector('.phone'), b=box.querySelector('.scr-body'), y=b?b.scrollTop:0;
+  var tmp=document.createElement('div'); tmp.innerHTML=phoneHTML(i);
+  if(ph) box.replaceChild(tmp.firstChild,ph); else box.insertBefore(tmp.firstChild,box.firstChild);
+  if(keep){ var nb=box.querySelector('.scr-body'); if(nb) nb.scrollTop=y; }
+  var pt=$('#trio .tcol[data-i="'+i+'"] .apill .tx'); if(pt) pt.textContent=pillText(i);
+}
+function go(i,s){ COL[i].scr=s; drawCol(i); }
+function pillText(i){ var c=COL[i]; return GOAL[c.g][0]+' · '+TOP[c.tp][0]+' · '+VIBE[c.vb][0]; }
+function opts(o,v,f){ return Object.keys(o).map(function(k){ return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(f(o[k]))+'</option>'; }).join(''); }
+function ansHTML(i){ var c=COL[i];
+  return '<div class="ans" data-ans="'+i+'"><label>Primary goal<select data-k="g">'+opts(GOAL,c.g,function(x){ return x[0]; })+'</select></label><label>Topic<select data-k="tp">'+opts(TOP,c.tp,function(x){ return x[0]; })+'</select></label><label>Vibe<select data-k="vb">'+opts(VIBE,c.vb,function(x){ return x[0]; })+'</select></label></div>'; }
+function syncAns(i){ var a=$('#trio [data-ans="'+i+'"]'); if(!a) return; $$('select',a).forEach(function(s){ s.value=COL[i][s.dataset.k]; }); }
+document.addEventListener('change',function(e){
+  var s=e.target.closest('[data-ans] select'); if(!s) return; var i=+s.closest('[data-ans]').dataset.ans; COL[i][s.dataset.k]=s.value;
+  if(COL[i].scr!=='pw') COL[i].scr='pw'; drawCol(i);
+  var b=$('#trio .tcol[data-i="'+i+'"] .scr-body'); if(b) b.scrollTop=0;
+  $$('#trio .tcol[data-i="'+i+'"] [data-hl=head],#trio .tcol[data-i="'+i+'"] [data-hl=hero],#trio .tcol[data-i="'+i+'"] [data-hl=bens]').forEach(pulseEl);
+});
+
+function renderTrio(){
+  $('#trio').innerHTML=PH.map(function(p,i){
+    return '<div class="tcol" data-i="'+i+'" style="--ring:'+p.ring+'"><div class="apill"><span class="mt">'+p.mt+'</span><span class="tx">'+pillText(i)+'</span></div><div class="pbox"><i class="finger"></i></div><div class="tlab"><b>'+p.lab[0]+'</b><span>'+p.lab[1]+'</span></div>'+ansHTML(i)+'</div>';
+  }).join('');
+  PH.forEach(function(p,i){ drawCol(i); });
+}
+function paintSteps(){ $$('#steps button').forEach(function(b){ b.classList.toggle('on',b.dataset.st===G.step); }); $('#stcap').innerHTML=TCAP[G.step]||''; $$('#trio .tcol').forEach(function(t){ t.classList.toggle('ring',G.step!=='today'); }); }
+function offTop(el,b){ var y=0; while(el&&el!==b){ y+=el.offsetTop; el=el.offsetParent; } return y; }
+function setStep(st,keep){ G.step=st; PH.forEach(function(p,i){ initCol(i,keep); COL[i].scr=stepScr(st); }); paintSteps(); PH.forEach(function(p,i){ drawCol(i); syncAns(i); });
+  if(st==='plans') PH.forEach(function(p,i){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$('[data-hl=plans]',box); if(b&&el) b.scrollTop=Math.max(0,offTop(el,b)-70); }); }
+function toast(i,m){ var e=$('#trio .tcol[data-i="'+i+'"] .toast'); if(!e) return; e.textContent=m; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('show'); },2200); }
+
+/* taps inside a phone change only that phone */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t) return; var col=t.closest('.tcol'); if(!col) return;
+  var i=+col.dataset.i, c=COL[i], a=t.dataset.act;
+  if(a==='install'){ c.pl='y'; go(i,'pw'); toast(i,'Installed · '+GOAL[c.g][0]+', '+TOP[c.tp][0]); }
+  else if(a==='plan'){ c.pl=t.dataset.p; drawCol(i,true); }
+  else if(a==='tog'){ c.pl=c.pl==='y'?'m':'y'; drawCol(i,true); toast(i,c.pl==='y'?'Trial on: Yearly, 7 days free':'Trial off: Monthly, $19.99'); }
+  else if(a==='tnext'){ if((c.tk||0)<TODAY.length-1){ c.tk=(c.tk||0)+1; drawCol(i); } else toast(i,'Today: the same paywall for every couple'); }
+  else if(a==='buy'){ toast(i,'Apple’s purchase sheet opens here'); clearTimeout(c.bt); c.bt=setTimeout(function(){ if(c.scr!=='pw') return; go(i,'open'); toast(i,c.pl==='y'?'7 days free. You’re all set.':'Duo Pass on. You’re all set.'); },1500); }
+  else if(a==='invite'){ toast(i,'Your share sheet opens here, with '+HE+'’s invite'); }
+  else if(a==='play'){ toast(i,'“'+TOP[c.tp][3]+'” starts here'); }
+  else if(a==='x'){ go(i,'closed'); toast(i,'Closed straight into the app. No second paywall.'); }
+});
+
+function fit(){ var w=document.documentElement.clientWidth||innerWidth; if(w<300) w=Math.max(w,(screen&&screen.width)||390,320); var sc=w>=1240?0.8:w>=900?(w-160)/(3*390):(w-48)/390; sc=Math.min(0.8,Math.max(0.42,sc)); $('#trio').style.setProperty('--sc',sc.toFixed(3)); }
+
+/* ---- the five ideas ---- */
+var IDEAS=[
+  {t:'Name their goal in the headline, and both of them on the pass',p:'Your flow asks “What’s your primary goal with Melba?” and three topics, and already greets Julia and asks for Jay. Today’s paywall is the same for every couple. Carry the answers one screen further: “Dare to try a little roleplay, together” for a couple who picked Dare to experiment and Roleplaying, “Bring back the honeymoon phase (for good)”, your own App Store line, for Lasting love; the eyebrow reads “Duo Pass · for Julia &amp; Jay”, and the benefits reorder by the vibe they chose.',o:'CR +15–20%',u:'expected',st:'pw',hl:'head',kept:'Kept: your blush paywall, the violet button, the free-trial toggle and your own benefit wording.'},
+  {t:'Move your best proof next to the plans',p:'Your proof all sits before the paywall: “+1M Downloads” on the sign-in screen, then Gottman, therapists and ELLE on the loaders. On the paywall, keep your laurel under the headline and put your two rating tiles (4.8 on the App Store, 1M+ couples) right under the plans, then one App Store review picked for their goal, “It’s comfortable and fun and hot at the same time” for Increased drive, and ELLE in your purple quote style.',o:'CR +10–15%',u:'expected',st:'plans',hl:'proof',kept:'Kept: your rating tiles, your laurel and ELLE as your ads quote it; reviews verbatim from the App Store.'},
+  {t:'Price the Duo Pass for two',p:'Your listing says “Free partner access included”, and the purchase sheet calls the plan Duo Pass, yet the price reads like one person’s. Say it on the plan: Yearly at $119.99, “$5.00 each a month”, tagged “Save 50% · 7 days free” against 12 × $19.99; Monthly stays at $19.99 with no trial, as your FAQ says. A benefit line adds “Jay joins free”.',o:'CR +5–15%',u:'expected · ARPU +10–15%',st:'plans',hl:'plans',kept:'Kept: your two plans, your prices and your free-trial toggle, which now switches between them.'},
+  {t:'Open the paywall on an episode from their topic',p:'Today the paywall opens on the same purple artwork for everyone. Open it on one of your guided-episode covers for the topic they picked: “The ones who were coworkers” for Roleplaying, “Living in the moment” for Mindfulness, “The one where they explored” for Connection exercises, with your play button and the episode’s name. After the trial starts, that episode waits on “You’re all set”.',o:'CR +5–10%',u:'expected',st:'pw',hl:'hero',kept:'Kept: your episode covers and titles exactly as your App Store screenshots show them.'},
+  {t:'Spell out the 7 days before anyone taps',p:'Reviews on your App Store say “They bill you the entire amount up front” and describe a trial that wasn’t clear. Under the ticked Yearly plan, three steps: today $0 with every episode open for both of you, day 7 the last free day, day 8 $119.99 for the year unless cancelled 24 hours before. Above the button one line: “7 days free, then $119.99 a year for you both · cancel anytime”. Flip the toggle off and it says plainly that Monthly has no trial.',o:'CR +3–8%',u:'expected',st:'plans',hl:'tl',kept:'Kept: your trial length and your own renewal terms, word for word.'}
+];
+function ideaRow(d){ return '<div class="row"><span class="out">'+d.o+' <small>'+d.u+'</small></span><span class="see">See it on the phones →</span></div>'; }
+$('#ideas').innerHTML=IDEAS.map(function(d,i){ return '<div class="idea" data-idea="'+i+'"><div class="n">Idea '+(i+1)+' of 5</div><h3>'+d.t+'</h3><p>'+d.p+'</p>'+ideaRow(d)+'<div class="kept">'+d.kept+'</div></div>'; }).join('');
+$('#list').innerHTML=IDEAS.map(function(d,i){ return '<div class="it" data-idea="'+i+'"><div class="em">0'+(i+1)+'</div><div><h3>'+d.t+'</h3><p>'+d.p+'</p>'+ideaRow(d)+'</div></div>'; }).join('');
+
+/* your ads: the three that ran longest, each opening a phone */
+var ENC=[
+  {ad:'wife',h:'“Ma femme ne voudra jamais essayer ce jeu s*xy…”',tr:'“My wife will never try this sexy game…” Then: designed to put you at ease, made with sexologists, “and it respects her limits and her desires”.',meta:'Meta · French · 0:30 video · Feb 12 – Sep 13, 2026 · 6 ads',inad:'A husband bets his wife will say no; the app shows 30-minute guided experiences and the screen to leave practices out.',prom:'Made by experts, and she sets the limits.',today:'Your App Store page; in the app, fifteen questions, then one paywall for every couple.',reb:'“Feel closer, 30 minutes at a time”, Connection exercises on top, “You set the limits” in the benefits.'},
+  {ad:'apero',h:'“Ma femme a annulé notre soirée apéro avec les copains…”',tr:'“My wife cancelled our drinks with friends… She’s HOOKED on this erotic audio guide for couples!” Then: “We got out of our routine without even noticing.”',meta:'Meta · French · 0:20 video · Feb 18 – Sep 13, 2026 · 2 ads',inad:'A couple in bed, your episode grid, “progressive”, “made by pros”.',prom:'Out of the routine, without trying.',today:'Your App Store page; in the app, fifteen questions, then one paywall for every couple.',reb:'“Bring the desire back with new techniques”, on “The one that stretched the rules”.'},
+  {ad:'papa',h:'“La position papa-maman lumière éteinte ?”',tr:'“Missionary with the lights off? Now we try something new every week… new desires, power games, massages, roleplay.”',meta:'Meta · French · 0:30 video · Feb 12 – Sep 12, 2026 · 6 ads',inad:'A couple laughing, your mood picker, the player, a list of new desires.',prom:'Something new every week, as if it were the first time.',today:'Your App Store page; in the app, fifteen questions, then one paywall for every couple.',reb:'“Dare to try a little roleplay, together”, on “The ones who were coworkers”.'}
+];
+$('#entries').innerHTML=ENC.map(function(e,i){ return '<div class="en" role="button" tabindex="0" data-phone="'+i+'"><div class="pv"><video src="img/ad-'+e.ad+'.mp4" poster="img/ad-'+e.ad+'.jpg" muted loop playsinline autoplay></video><span class="lk"><i></i>Ran on Meta, 2026</span></div>'+
+  '<div class="strip">'+[1,2,3,4].map(function(k){ return '<img src="img/'+e.ad+'-f'+k+'.jpg" alt="">'; }).join('')+'</div>'+
+  '<h4>'+e.h+'</h4><p class="tr">'+e.tr+'</p><div class="meta">'+e.meta+'</div><dl><dt>In the ad</dt><dd>'+e.inad+'</dd><dt>The promise</dt><dd>'+e.prom+'</dd><dt>Today it lands on</dt><dd>'+e.today+'</dd><dt>In the rebuild</dt><dd>'+e.reb+'</dd></dl><u>Open its paywall</u></div>'; }).join('');
+
+function pulseEl(el){ if(!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+function toTrio(){ var t=$('#trio'); if(!t) return; var y=t.getBoundingClientRect().top+scrollY-(innerWidth<900?84:Math.max(84,(innerHeight-t.offsetHeight)/2)); window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); }
+var HLOFF={head:260,hero:0,plans:70,proof:60,tl:140,bens:160};
+function showIdea(n){
+  var d=IDEAS[n]; stopWalk(); showView('pw'); setStep(d.st);
+  setTimeout(function(){
+    toTrio();
+    $$('#trio [data-hl="'+d.hl+'"]').forEach(function(el){ var b=el.closest('.scr-body'); if(b) b.scrollTop=Math.max(0,offTop(el,b)-(HLOFF[d.hl]||80)); pulseEl(el); });
+    if(d.hl==='head'){ pulseAll('bens'); }
+    if(d.hl==='tl') pulseAll('help');
+    if(d.hl==='proof') pulseAll('proof1');
+  },80);
+}
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-idea]'); if(c) showIdea(+c.dataset.idea); });
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-phone]'); if(!c) return; var i=+c.dataset.phone; stopWalk(); showView('pw'); setStep('ad');
+  setTimeout(function(){ toTrio(); var col=$('#trio .tcol[data-i="'+i+'"]'); col.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); pulseEl($('.phone',col)); },80); });
+
+/* ---- views ---- */
+function showView(v){ $$('.view').forEach(function(x){ x.classList.remove('on'); }); $('#view-'+v).classList.add('on'); $$('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); });
+  if(v!=='pw') stopWalk();
+  var q=new URLSearchParams(location.search); q.delete('open'); q.delete('step'); if(v==='pw') q.set('view','proto'); else q.delete('view'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')); scrollTo(0,0); fit(); }
+$$('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.v); }); });
+$$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.open); }); });
+$$('#steps button').forEach(function(b){ b.addEventListener('click',function(){ stopWalk(); setStep(b.dataset.st,true); }); });
+$$('#theme button').forEach(function(b){ b.addEventListener('click',function(){ G.theme=b.dataset.th; $$('#theme button').forEach(function(x){ x.classList.toggle('on',x===b); }); $$('#trio .phone').forEach(function(p){ p.classList.toggle('dk',G.theme==='dark'); }); }); });
+
+/* ---- the 30-second walkthrough: drives the real phones ---- */
+var walk={on:false,tok:0};
+function wait(ms,tk){ return new Promise(function(res,rej){ setTimeout(function(){ tk===walk.tok?res():rej('stop'); },ms); }); }
+function cap(t,p){ $('#dtx').textContent=t; $('#dpr').style.width=p+'%'; }
+async function tap(i,sel,tk){
+  var col=$('#trio .tcol[data-i="'+i+'"]'), box=$('.pbox',col), el=$(sel,box), f=$('.finger',box); if(!el) return;
+  var b=box.getBoundingClientRect(), r=el.getBoundingClientRect();
+  f.classList.add('on'); f.style.left=(r.left-b.left+r.width/2)+'px'; f.style.top=(r.top-b.top+r.height/2)+'px';
+  await wait(380,tk); f.classList.add('press'); await wait(120,tk); f.classList.remove('press'); el.click(); await wait(160,tk);
+}
+async function scrollAll(sel,off,tk){ var bs=PH.map(function(p,i){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$(sel,box); return b&&el?[b,b.scrollTop,Math.max(0,offTop(el,b)-off)]:null; }).filter(Boolean), t0=performance.now();
+  while(true){ var k=Math.min(1,(performance.now()-t0)/600), e=1-Math.pow(1-k,3); bs.forEach(function(x){ x[0].scrollTop=x[1]+(x[2]-x[1])*e; }); if(k>=1) break; await wait(16,tk); } }
+function pulseAll(hl){ $$('#trio [data-hl="'+hl+'"]').forEach(pulseEl); }
+async function startWalk(){
+  stopWalk(); var tk=++walk.tok; walk.on=true; showView('pw'); $('#dcap').classList.add('on'); $('#wt').classList.add('on'); $('#wt').textContent='■ Stop walkthrough';
+  var t0=performance.now();
+  try{
+    setStep('ad'); toTrio();
+    cap('Three Melba ads: she’ll never try it, out of the routine, something new every week.',8); await wait(2400,tk);
+    await tap(0,'[data-act=install]',tk); go(1,'pw'); go(2,'pw');
+    cap('The paywall names their goal and opens on an episode from their topic.',20); pulseAll('hero'); pulseAll('head'); await wait(2000,tk);
+    cap('The benefits follow their vibe: limits for Sensuality, new episodes for Playful.',32); pulseAll('bens'); await wait(1800,tk);
+    await scrollAll('[data-hl=plans]',70,tk);
+    cap('Your two plans and your toggle. Yearly ticked: $5.00 each a month, 7 days free.',46); pulseAll('plans'); await wait(1700,tk);
+    await tap(0,'[data-act=tog]',tk); await wait(500,tk); await tap(0,'[data-act=tog]',tk);
+    cap('Day 8 is spelled out before anyone taps, and the button follows the plan.',58); pulseAll('tl'); pulseAll('help'); await wait(1700,tk);
+    var s=$('#trio .tcol[data-i="1"] [data-k=g]'); s.value='love'; s.dispatchEvent(new Event('change',{bubbles:true}));
+    cap('Change the goal under a phone and it rewrites: “Bring back the honeymoon phase (for good)”.',70); await wait(2000,tk);
+    await scrollAll('[data-hl=proof]',60,tk);
+    cap('4.8, 1M+ couples, a review for their goal and ELLE, right above the button.',84); pulseAll('proof'); await wait(1800,tk);
+    cap('One tap to Apple’s sheet. The X goes straight into the app. No second paywall.',96); await tap(2,'[data-act=x]',tk); await wait(300,tk); await tap(0,'[data-act=buy]',tk); await wait(1900,tk);
+    cap('That’s the paywall. Every part of it buildable in Flow Builder.',100); console.log('walkthrough ms',Math.round(performance.now()-t0));
+    await wait(1100,tk); stopWalk(); setStep('pw');
+  }catch(e){}
+}
+function stopWalk(){ if(!walk.on) return; walk.on=false; walk.tok++; $('#dcap').classList.remove('on'); $('#wt').classList.remove('on'); $('#wt').textContent='▶ 30-second walkthrough'; $$('.finger').forEach(function(f){ f.classList.remove('on'); }); }
+$$('[data-walk]').forEach(function(b){ b.addEventListener('click',function(){ if(walk.on&&b.id==='wt'){ stopWalk(); return; } startWalk(); }); });
+document.addEventListener('pointerdown',function(e){ if(!walk.on||!e.isTrusted) return; if(e.target.closest('#wt')) return; if(e.target.closest('#trio,#steps,#theme,.tabs,.nav')) stopWalk(); },true);
+
+/* hero: the wavy lines of your icon, drifting in white at low opacity */
+(function(){
+  var p='M0 14'; for(var x=0;x<600;x+=40) p+=' q10 -11 20 0 t20 0';
+  var one='<svg viewBox="0 0 600 28" preserveAspectRatio="none"><path d="'+p+'" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>', h='';
+  for(var k=0;k<16;k++) h+='<div class="wv" style="top:'+(30+k*46)+'px;animation-duration:'+(18+(k%4)*4)+'s;'+(k%2?'animation-direction:reverse;':'')+'">'+one+one+'</div>';
+  $('#waves').innerHTML=h;
+})();
+
+renderTrio(); fit(); paintSteps(); addEventListener('resize',fit); addEventListener('load',fit); addEventListener('pageshow',fit); if(window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+(function(){ var q=new URLSearchParams(location.search), st=q.get('step'); if(q.get('view')==='proto'||q.get('open')==='proto') showView('pw'); if(st) setStep(st); })();
+</script>
+<script>
+/* GitHub Pages lets browsers keep this page for 10 minutes; if a newer build is live, reload onto it */
+var BUILD='b1';
+fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(h){
+  var m=h.match(/var BUILD='([^']+)'/); if(m && m[1]!==BUILD){ var q=new URLSearchParams(location.search); q.set('v',m[1]); location.replace(location.pathname+'?'+q.toString()); }
+}).catch(function(){});
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "company": "Melba",
+  "app": "Melba: Couples & Intimacy",
+  "scope": "paywall",
+  "url": "https://plykhvar-glitch.github.io/melba-paywall-rebuild/",
+  "flows": [
+    {
+      "channel": "Meta",
+      "hook": "Ma femme ne voudra jamais essayer ce jeu s*xy…",
+      "headline": "Feel closer, 30 minutes at a time",
+      "paywall_opens_on": "The one where they explored",
+      "note": "7 days free"
+    },
+    {
+      "channel": "Meta",
+      "hook": "Ma femme a annulé notre soirée apéro avec les copains…",
+      "headline": "Bring the desire back with new techniques",
+      "paywall_opens_on": "The one that stretched the rules",
+      "note": "7 days free"
+    },
+    {
+      "channel": "Meta",
+      "hook": "La position papa-maman lumière éteinte ?",
+      "headline": "Dare to try a little roleplay, together",
+      "paywall_opens_on": "The ones who were coworkers",
+      "note": "7 days free"
+    }
+  ],
+  "prices": {
+    "yearly": "$119.99",
+    "monthly": "$19.99",
+    "per_person": "$5.00 each / month",
+    "trial": "7 days",
+    "source": "App Store listing (in-app purchases); melba.app FAQ"
+  },
+  "today": {
+    "text": "the same fifteen questions and the same paywall wait",
+    "source": "audit_frames"
+  },
+  "asks": [
+    "What’s your primary goal with Melba?",
+    "How long have you been together?",
+    "How often do you try new things in bed?"
+  ],
+  "paywall": {
+    "headline": "Feel closer, 30 minutes at a time",
+    "uses_answers": true
+  },
+  "proof": {
+    "rating": "4.8",
+    "ratings_count": "1,135",
+    "users": "1M+ couples",
+    "press": "ELLE"
+  },
+  "rebuild": "It now opens on that goal and on an episode from the topics they picked, with the Duo Pass priced for two",
+  "ideas": [
+    "Name their goal in the headline, and both of them on the pass",
+    "Move your best proof next to the plans",
+    "Price the Duo Pass for two",
+    "Open the paywall on an episode from their topic",
+    "Spell out the 7 days before anyone taps"
+  ],
+  "build": "b1",
+  "date": "2026-12"
+}
